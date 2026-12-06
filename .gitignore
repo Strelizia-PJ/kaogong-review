@@ -1,0 +1,28 @@
+# dependencies
+node_modules
+
+# build output
+dist
+dist-ssr
+dev-dist
+
+# local env files
+.env
+.env.*
+!.env.example
+*.local
+
+# logs
+*.log
+npm-debug.log*
+
+# misc
+.DS_Store
+*.tsbuildinfo
+
+# 验证/自动化产物
+.playwright-mcp/
+.zcode/
+/*.png
+.zcode-site/
+.tri-dispatch/

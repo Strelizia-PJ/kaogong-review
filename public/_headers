@@ -1,0 +1,5 @@
+# fsrs-browser 多线程 WASM 需要跨域隔离（shared WebAssemblyMemory），
+# 缺少这两个头时优化器初始化会抛错（其他功能不受影响）。
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp

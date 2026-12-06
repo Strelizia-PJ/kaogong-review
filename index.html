@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <script>
+      // 深色模式 FOUC 防护：首帧渲染前同步加 dark class。
+      // 逻辑与 src/utils/theme.ts 的 getThemeMode/applyTheme 保持一致（三态 + prefers-color-scheme），修改需同步。
+      ;(function () {
+        try {
+          var mode = localStorage.getItem('theme')
+          var dark =
+            mode === 'dark' ||
+            ((mode === null || mode === 'system') &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) document.documentElement.classList.add('dark')
+        } catch (e) {
+          /* localStorage 不可用时按浅色渲染 */
+        }
+      })()
+    </script>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#e8e5e1" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>复习</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
